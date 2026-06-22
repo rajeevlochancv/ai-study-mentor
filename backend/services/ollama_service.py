@@ -1,9 +1,11 @@
 from ollama import chat
-
+from backend.config.settings import (
+    MODEL_NAME
+            )
 def ask_llm(question: str):
 
     response = chat(
-        model="qwen2.5:3b",
+        model=MODEL_NAME,
         messages=[
             {
                 "role": "user",
@@ -11,5 +13,7 @@ def ask_llm(question: str):
             }
         ]
     )
-
+    logger.info(
+    f"Question: {question}"
+             )
     return response["message"]["content"]
