@@ -1,4 +1,6 @@
 from ollama import chat
+from backend.config.logger import logger
+
 from backend.config.settings import (
     MODEL_NAME
             )
